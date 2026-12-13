@@ -200,8 +200,8 @@
     // =========================================================================
     let currentSlide = 0;
     let isPreviewMode = true;
-    let partnerNickname = "Poo Sayangku";
-    let coverPhotoUrl = IMG_9134.JPG;
+    let partnerNickname = "Sayangku";
+    let coverPhotoUrl = null;
     let activeUploadChapterIndex = null;
     let customFinalLetter = null;
 
@@ -220,7 +220,7 @@
         title: "Kerja Bareng di Jogja",
         description: "Semuanya berawal dari pertemuan kita sebagai rekan kerja di Yogyakarta sejak Oktober 2023. Dari obrolan seputar kerjaan, pelan-pelan tumbuh rasa nyaman dan kedekatan yang bikin aku sadar kalau kamu bukan sekadar teman sekantor biasa.",
         emoji: "🏢✨",
-        photoUrl: IMG_7857.jpg,
+        photoUrl: null,
         themeGradient: "from-amber-100 via-rose-50 to-orange-100",
         illustrationType: "jogja-work"
       },
@@ -232,7 +232,7 @@
         title: "Ngeramen Bareng",
         description: "Nggak butuh tempat mewah buat bahagia. Semangkuk ramen hangat, cerita ngalor-ngidul setelah capek kerja, dan tawa kecil di meja makan selalu jadi rutinitas sederhana yang paling bikin kangen.",
         emoji: "🍜😋",
-        photoUrl: IMG_8879.jpg,
+        photoUrl: null,
         themeGradient: "from-orange-100 via-amber-50 to-rose-100",
         illustrationType: "ramen"
       },
@@ -244,7 +244,7 @@
         title: "Cerita Panjang di Embung",
         description: "Duduk santai di pinggir embung ditemani udara Jogja, bertukar cerita panjang lebar soal hidup, mimpi, dan hal-hal kecil yang bikin kita makin saling mengenal dan memahami satu sama lain.",
         emoji: "🌙💬",
-        photoUrl: IMG_8190.jpg,
+        photoUrl: null,
         themeGradient: "from-indigo-100 via-slate-100 to-rose-100",
         illustrationType: "embung"
       },
@@ -256,7 +256,7 @@
         title: "Resmi Jadian & 2 Bulan Manis",
         description: "Dari kebiasaan nongkrong dan kerja bareng di kafe, tepat pada 14 Desember 2025 aku memberanikan diri menyatakan perasaan ke kamu di sana. Keputusan terbaik yang mengawali 2 bulan pacaran super manis di Jogja sebelum kita berpisah jarak.",
         emoji: "☕💖",
-        photoUrl: IMG_8776.jpg,
+        photoUrl: null,
         themeGradient: "from-rose-100 via-pink-50 to-amber-100",
         illustrationType: "cafe"
       },
@@ -268,7 +268,7 @@
         title: "Tahun Baru di Puncak Sosok",
         description: "Menyambut pergantian tahun sebagai pasangan baru dari atas bukit, ditemani angin malam dan gemerlap lampu kota Jogja dari kejauhan. Satu malam yang hangat dan penuh harapan baru bareng kamu.",
         emoji: "🎆✨",
-        photoUrl: IMG_8990.jpg,
+        photoUrl: null,
         themeGradient: "from-indigo-100 via-purple-50 to-rose-100",
         illustrationType: "puncak-sosok"
       },
@@ -479,27 +479,6 @@
                   <span>${coverPhotoUrl ? "Ganti Foto Cover" : "Pasang Foto Cover"}</span>
                 </button>
               ` : ""}
-            </div>
-
-            ${!isPreviewMode ? `
-              <div class="max-w-xs mx-auto mb-5 bg-rose-50/80 border border-rose-200/80 rounded-2xl p-3">
-                <label class="block text-[11px] font-semibold text-[#B84A5A] mb-1">Panggilan Kesayangan (Edit sebelum Preview):</label>
-                <input type="text" value="${escapeHtml(partnerNickname)}" oninput="updateNickname(this.value)"
-                  placeholder="Contoh: Sayangku / Cintaku"
-                  class="w-full text-center text-sm px-3 py-1.5 rounded-xl bg-white border border-rose-200 focus:outline-none focus:border-[#D96B78]" />
-              </div>
-            ` : ""}
-
-            <p class="text-sm sm:text-base text-[#6E5B5E] leading-relaxed max-w-md mx-auto mb-6">
-              Berawal dari kerja bareng di Jogja sejak Oktober 2023, resmi jadian pada 14 Desember 2025, melewati 2 bulan manis di Jogja sebelum LDR, hingga hari ini genap 1 tahun perjalanan kita.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button onclick="startJourney()"
-                class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#D96B78] to-[#B84A5A] text-white font-semibold text-sm sm:text-base shadow-lg shadow-rose-200 hover:scale-[1.02] active:scale-[0.99] transition flex items-center justify-center gap-2">
-                <span>Mulai Perjalanan Kita</span>
-                <span>✨</span>
-              </button>
             </div>
 
             ${!isPreviewMode ? `
