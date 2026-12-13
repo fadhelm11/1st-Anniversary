@@ -201,7 +201,7 @@
     let currentSlide = 0;
     let isPreviewMode = true;
     let partnerNickname = "Sayangku";
-    let coverPhotoUrl = null;
+    let coverPhotoUrl = IMG_9134.JPG;
     let activeUploadChapterIndex = null;
     let customFinalLetter = null;
 
@@ -220,7 +220,7 @@
         title: "Kerja Bareng di Jogja",
         description: "Semuanya berawal dari pertemuan kita sebagai rekan kerja di Yogyakarta sejak Oktober 2023. Dari obrolan seputar kerjaan, pelan-pelan tumbuh rasa nyaman dan kedekatan yang bikin aku sadar kalau kamu bukan sekadar teman sekantor biasa.",
         emoji: "🏢✨",
-        photoUrl: null,
+        photoUrl: IMG_7857.jpg,
         themeGradient: "from-amber-100 via-rose-50 to-orange-100",
         illustrationType: "jogja-work"
       },
@@ -232,7 +232,7 @@
         title: "Ngeramen Bareng",
         description: "Nggak butuh tempat mewah buat bahagia. Semangkuk ramen hangat, cerita ngalor-ngidul setelah capek kerja, dan tawa kecil di meja makan selalu jadi rutinitas sederhana yang paling bikin kangen.",
         emoji: "🍜😋",
-        photoUrl: null,
+        photoUrl: IMG_8879.jpg,
         themeGradient: "from-orange-100 via-amber-50 to-rose-100",
         illustrationType: "ramen"
       },
@@ -244,7 +244,7 @@
         title: "Cerita Panjang di Embung",
         description: "Duduk santai di pinggir embung ditemani udara Jogja, bertukar cerita panjang lebar soal hidup, mimpi, dan hal-hal kecil yang bikin kita makin saling mengenal dan memahami satu sama lain.",
         emoji: "🌙💬",
-        photoUrl: null,
+        photoUrl: IMG_8190.jpg,
         themeGradient: "from-indigo-100 via-slate-100 to-rose-100",
         illustrationType: "embung"
       },
@@ -256,7 +256,7 @@
         title: "Resmi Jadian & 2 Bulan Manis",
         description: "Dari kebiasaan nongkrong dan kerja bareng di kafe, tepat pada 14 Desember 2025 aku memberanikan diri menyatakan perasaan ke kamu di sana. Keputusan terbaik yang mengawali 2 bulan pacaran super manis di Jogja sebelum kita berpisah jarak.",
         emoji: "☕💖",
-        photoUrl: null,
+        photoUrl: IMG_8776.jpg,
         themeGradient: "from-rose-100 via-pink-50 to-amber-100",
         illustrationType: "cafe"
       },
@@ -268,7 +268,7 @@
         title: "Tahun Baru di Puncak Sosok",
         description: "Menyambut pergantian tahun sebagai pasangan baru dari atas bukit, ditemani angin malam dan gemerlap lampu kota Jogja dari kejauhan. Satu malam yang hangat dan penuh harapan baru bareng kamu.",
         emoji: "🎆✨",
-        photoUrl: null,
+        photoUrl: IMG_8990.jpg,
         themeGradient: "from-indigo-100 via-purple-50 to-rose-100",
         illustrationType: "puncak-sosok"
       },
@@ -772,6 +772,11 @@ Terima kasih sudah jadi rumah paling nyaman di kota mana pun aku berada. Bismill
     // =========================================================================
     // AMBIENT MUSIC (WEB AUDIO API - NO EXTERNAL URL)
     // =========================================================================
+    function startMusicIfNeeded() {
+      if (isMusicPlaying) return;
+      toggleMusic();
+    }
+
     function toggleMusic() {
       const icon = document.getElementById("audio-icon");
       const label = document.getElementById("audio-label");
@@ -882,15 +887,26 @@ Terima kasih sudah jadi rumah paling nyaman di kota mana pun aku berada. Bismill
     // Keyboard arrow support
     document.addEventListener("keydown", (e) => {
       if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      startMusicIfNeeded();
       if (e.key === "ArrowRight") nextSlide();
       if (e.key === "ArrowLeft") prevSlide();
     });
+
+    // Auto-start music on first user interaction (browser autoplay policy friendly)
+    function handleFirstInteraction(e) {
+      if (e.target && e.target.closest("#audio-toggle-btn")) return;
+      startMusicIfNeeded();
+      document.removeEventListener("pointerdown", handleFirstInteraction, true);
+      document.removeEventListener("touchstart", handleFirstInteraction, true);
+    }
 
     // Initialize on load
     window.addEventListener("DOMContentLoaded", () => {
       initParticles();
       renderSlide();
       updateNavigationUI();
+      document.addEventListener("pointerdown", handleFirstInteraction, true);
+      document.addEventListener("touchstart", handleFirstInteraction, true);
     });
   </script>
 </body>
