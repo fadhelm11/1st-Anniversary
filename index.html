@@ -200,6 +200,7 @@
     // =========================================================================
     let currentSlide = 0;
     let isPreviewMode = true;
+    let isLetterEditing = false;
     let partnerNickname = "Sayangku";
     let coverPhotoUrl = "IMG_9134.JPG";
     let activeUploadChapterIndex = null;
@@ -547,6 +548,7 @@
       // Slide 8: Final Love Letter & Anniversary Wish
       progressText.textContent = "Penutup • Surat & Wish Anniversary";
       const letterText = getFinalLetterText();
+      const showLetterEditor = !isPreviewMode || isLetterEditing;
 
       container.innerHTML = `
         <div class="slide-enter polaroid-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
@@ -562,15 +564,24 @@
 
           <!-- Letter Paper Container -->
           <div class="bg-[#FFF9F6] border border-rose-200/70 rounded-2xl p-4 sm:p-6 shadow-inner">
-            ${!isPreviewMode ? `
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="text-[11px] font-semibold text-[#B84A5A]">✏️ Edit Kata-Kata Penutup (Otomatis rapi di Mode Preview):</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-semibold text-[#B84A5A]">
+                ${showLetterEditor ? "✏️ Sedang mengedit kata-kata penutup:" : "💌 Pesan Penutup Spesial:"}
+              </span>
+              <div class="flex items-center gap-2">
                 ${customFinalLetter !== null ? `
                   <button onclick="resetFinalLetter()" class="text-[11px] text-[#6E5B5E] hover:text-[#B84A5A] underline">
                     Reset Default
                   </button>
                 ` : ""}
+                <button onclick="toggleLetterEditMode()"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-rose-200 text-[#B84A5A] hover:bg-rose-50 transition">
+                  ${showLetterEditor ? "✓ Selesai Edit" : "✏️ Edit Kata-Kata"}
+                </button>
               </div>
+            </div>
+
+            ${showLetterEditor ? `
               <textarea id="final-letter-editor" rows="13" oninput="updateFinalLetter(this.value)"
                 class="w-full rounded-xl bg-white border border-rose-200 p-3.5 text-sm sm:text-[15px] text-[#2D2224] leading-relaxed focus:outline-none focus:border-[#D96B78] resize-y">${escapeHtml(letterText)}</textarea>
             ` : `
@@ -719,15 +730,15 @@
       partnerNickname = val.trim() || "Sayangku";
     }
 
+    // Mengembalikan teks surat penutup default sesuai versi yang diinginkan pengguna
     function getDefaultFinalLetter() {
-      const nickLower = partnerNickname.toLowerCase();
-      return `Happy 1st Anniversary, ${nickLower} ❤️✨ Nggak kerasa ya sudah genap satu tahun sejak tanggal 14 Desember 2025 lalu. Kalau diingat-ingat lagi, perjalanan kita manis dan panjang banget—berawal dari kerja bareng di Jogja sejak Oktober 2023, dari kebiasaan makan ramen bareng 🍜😋, duduk santai di embung buat cerita panjang lebar 🌙💬, nongkrong sambil kerja di kafe favorit kita sampai akhirnya aku memberanikan diri menyatakan perasaan ke kamu di sana ☕💖🥹, ngerayain malam tahun baru di Puncak Sosok ✨🎆, dan menikmati 2 bulan pacaran yang manis banget di Jogja sebelum kita berpisah jarak.
+      return `Happy 1st Anniversary sayangku ❤️✨. Nggak kerasa udah genap satu tahun sejak tanggal 14 Desember 2025 lalu. Berawal dari teman kerja dan main bareng di Jogja, nonton bioskop, duduk santai di embung buat cerita panjang lebar, nongkrong di kafe sampai akhirnya aku memberanikan diri menyatakan perasaan ke kamu di sana 💖, hunting ramen, ngerayain malam tahun baru di Puncak Sosok, dan menikmati 2 bulan pacaran yang manis banget di Jogja sebelum kita LDR.
 
-Setelah itu, kita masuk ke fase LDR yang ngajarin kita banyak hal tentang sabar, percaya, dan perjuangan 🥺🤍 Jarak bikin kita ngumpulin banyak jejak kenangan di berbagai kota—mulai dari Banyuwangi tempat kamu kerja sekarang 🌊🌴, Jember 🍃, Surabaya 🏙️, sampai yang sebentar lagi kita wujudkan: ketemu langsung di Jogja tanggal 23 Desember ini buat ngerayain anniversary kita dan menyambut tahun baru 2027 bareng di Malang 🚆🎒🎇✨ Terima kasih ya sudah selalu meluangkan waktu, tenaga, dan hati buat terus ketemu dan bertahan sejauh ini 🤗🌷
+Setelah itu, kita masuk ke fase LDR yang ngajarin kita banyak hal tentang sabar, percaya, dan perjuangan 🥺🤍 . Jarak bikin kita ngumpulin banyak jejak kenangan di berbagai kota. Mulai dari Banyuwangi tempat kamu kerja sekarang, rumah kamu di Jember, Surabaya, sampai yang sebentar lagi kita wujudkan ketemu langsung di Jogja tanggal 23 Desember ini buat ngerayain anniversary kita dan menyambut tahun baru 2027 bareng di Malang. Terima kasih ya sudah selalu meluangkan waktu, tenaga, dan hati buat terus ketemu dan bertahan sejauh ini 🤗🌷.
 
-Di tahun kedua dan seterusnya, doaku cuma satu: semoga kita makin dewasa, makin kompak, dan jauh lebih minim berantem ya 🙏💞 Semoga segala ikhtiarku untuk segera pindah kerja ke Jawa Timur dimudahkan jalannya, supaya kita bisa satu kota lagi dan nggak perlu ngitung hari buat ketemu kayak sekarang 🏡💕 Dan yang paling utama, semoga semua rencana baik yang sudah kita susun bareng—segera tunangan dan lanjut menuju pernikahan—dilancarkan dan diridai Allah SWT 💍🤍🤲
+Di tahun kedua dan seterusnya, doaku cuma satu semoga kita makin dewasa, makin kompak, dan jauh lebih minim berantem ya 💞. Semoga segala ikhtiarku untuk segera pindah kerja ke Jawa Timur dimudahkan jalannya, supaya kita bisa satu kota lagi dan nggak perlu ngitung hari buat ketemu kayak sekarang 💕 dan yang paling utama, semoga semua rencana baik yang sudah kita susun bareng segera tunangan dan lanjut menuju pernikahan dilancarkan dan diridai Allah SWT aminnnnnnn 🤍🤲.
 
-Terima kasih sudah jadi rumah paling nyaman di kota mana pun aku berada. Bismillah untuk selamanya kita, sayang. I love you more than words can say ❤️🥂🌟`;
+Terima kasih sudah jadi rumah paling nyaman di kota mana pun aku berada. Bismillah untuk selamanya kita sayang. I love you sayangkuuuuuuuuuuu ❤️.`;
     }
 
     function getFinalLetterText() {
@@ -736,6 +747,19 @@ Terima kasih sudah jadi rumah paling nyaman di kota mana pun aku berada. Bismill
 
     function updateFinalLetter(val) {
       customFinalLetter = val;
+    }
+
+    function toggleLetterEditMode() {
+      isLetterEditing = !isLetterEditing;
+      renderSlide();
+      if (isLetterEditing) {
+        setTimeout(() => {
+          const el = document.getElementById("final-letter-editor");
+          if (el) el.focus();
+        }, 50);
+      } else {
+        showToast("Kata-kata penutup tersimpan ✨");
+      }
     }
 
     function resetFinalLetter() {
